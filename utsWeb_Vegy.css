@@ -13,9 +13,58 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html{
+    scroll-behavior: smooth;
+}
+
 body{
     background-color: #f9f9f9;
     line-height: 1.5;
+}
+
+.menu-toggle{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span{
+    display: block;
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #1b1b1b;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-toggle:hover{
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+.menu-toggle:focus-visible{
+    outline: 2px solid var(--empat);
+    outline-offset: 2px;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1){
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2){
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3){
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 .header{
@@ -482,4 +531,403 @@ input, textarea{
 .logofooter span{
     color: var(--tiga);
 
+}
+
+/* ===== Tampilan Tablet ===== */
+@media (max-width: 1024px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px 18px;
+        padding: 18px 24px;
+    }
+
+    .sidebar h3 {
+        flex-basis: 100%;
+        margin: 0;
+        font-size: 1.15rem;
+    }
+
+    .sidebar > img {
+        width: 78px;
+        height: 78px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .sidebar h5 {
+        margin: 0;
+        text-align: left;
+        font-size: 0.9rem;
+        line-height: 1.45;
+    }
+
+    .sosmed {
+        margin: 0;
+        padding: 4px 16px;
+    }
+
+    .sosmed a {
+        padding: 3px 0;
+        font-size: 0.9rem;
+    }
+
+    .sidebar .sosmed img {
+        width: 24px;
+        height: 24px;
+        margin-right: 8px;
+    }
+
+    .kontenutama {
+        margin-left: 0;
+    }
+
+    .beranda {
+        padding: 50px 40px;
+        gap: 30px;
+    }
+
+    .isikiri {
+        margin-right: 0;
+    }
+
+    .isikanan img {
+        width: 280px;
+        height: 280px;
+    }
+
+    #materi,
+    #eksperimen,
+    #kontak {
+        padding: 50px 40px;
+    }
+
+    .eksperimen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .eksperimenitem {
+        height: 280px;
+    }
+
+    #footer {
+        padding: 28px 40px;
+    }
+}
+
+/* ===== Tampilan Mobile ===== */
+@media (max-width: 860px) {
+    .header {
+        padding: 8px 16px;
+    }
+
+    .namaweb {
+        margin-left: 0;
+        align-items: center;
+    }
+
+    .namaweb img {
+        width: 38px;
+        height: 38px;
+        margin: 3px 8px 3px 0;
+    }
+
+    .namaweb h1 {
+        font-size: 1.45rem;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 8px 14px 14px;
+        background-color: var(--satu);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .navbar.active {
+        display: block;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        margin-right: 0;
+        gap: 4px;
+    }
+
+    .navbar a {
+        display: block;
+        padding: 12px 16px;
+        margin: 0;
+        border-radius: 12px;
+    }
+
+    .beranda {
+        flex-direction: column;
+        padding: 40px 24px;
+    }
+
+    .isikiri {
+        width: 100%;
+    }
+
+    .isikanan img {
+        width: min(100%, 340px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    .perankimia {
+        padding: 22px;
+        margin-top: 24px;
+    }
+
+    #beranda,
+    #materi,
+    #eksperimen,
+    #kontak {
+        scroll-margin-top: 68px;
+    }
+
+    #materi,
+    #eksperimen,
+    #kontak {
+        padding: 45px 24px;
+    }
+
+    #footer {
+        padding: 28px 24px;
+    }
+
+    .quotes {
+        padding: 28px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #materi h2,
+    #eksperimen h2,
+    #kontak h2 {
+        padding: 16px 28px;
+        margin-bottom: 28px;
+        font-size: 1.45rem;
+    }
+
+    .materi {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .rincianmateri {
+        padding: 18px;
+    }
+
+    .judulmateri h3 {
+        margin: 13px 10px;
+        font-size: 1.1rem;
+    }
+
+    .isikiri p,
+    .rincianmateri p {
+        text-align: left;
+    }
+
+    .eksperimen {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .eksperimenitem {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .eksperimenitem img {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .infoeksperimen {
+        align-items: center;
+        gap: 12px;
+    }
+
+    .infoeksperimen p {
+        margin-top: 0;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+    .infoeksperimen a {
+        margin-top: 0;
+        flex-shrink: 0;
+    }
+
+    .kontak {
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .hpemail {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .formhpemail label {
+        margin-bottom: 0;
+    }
+
+    .formhpemail br,
+    .pesan br {
+        display: none;
+    }
+
+    .submit input {
+        width: 100%;
+        max-width: 260px;
+        padding: 13px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 16px 12px;
+        gap: 10px 12px;
+    }
+
+    .sidebar h3 {
+        font-size: 1.05rem;
+    }
+
+    .sidebar > img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .sidebar h5 {
+        font-size: 0.8rem;
+    }
+
+    .sosmed {
+        padding: 3px 12px;
+    }
+
+    .sosmed a {
+        font-size: 0.8rem;
+    }
+
+    .sidebar .sosmed img {
+        width: 20px;
+        height: 20px;
+        margin-right: 6px;
+    }
+
+    .beranda {
+        padding: 32px 16px;
+    }
+
+    .isikiri h2 {
+        font-size: 1.5rem;
+    }
+
+    .perankimia {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .perankimia h3 {
+        font-size: 1.05rem;
+    }
+
+    .perankimia li {
+        margin-left: 18px;
+        font-size: 0.93rem;
+    }
+
+    #materi,
+    #eksperimen,
+    #kontak {
+        padding: 36px 16px;
+    }
+
+    #materi h2,
+    #eksperimen h2,
+    #kontak h2 {
+        width: 100%;
+        padding: 14px 18px;
+        text-align: center;
+        font-size: 1.3rem;
+        margin-bottom: 24px;
+    }
+
+    .judulmateri img {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+    .judulmateri h3 {
+        font-size: 1.02rem;
+        margin: 11px 8px;
+    }
+
+    .rincianmateri a {
+        padding: 7px 14px;
+        font-size: 0.9rem;
+    }
+
+    .kontak {
+        padding: 18px 14px;
+    }
+
+    .quotes {
+        padding: 24px 16px;
+    }
+
+    .quotes p {
+        font-size: 0.95rem;
+    }
+
+    #footer {
+        padding: 24px 16px;
+    }
+
+    #footer h3 {
+        font-size: 1rem;
+    }
+}
+
+/* Cegah efek zoom saat disentuh pada layar sentuh */
+@media (hover: none) {
+    .sidebar img:hover,
+    .sosmed:hover,
+    .isikanan img:hover,
+    .perankimia:hover,
+    .rincianmateri:hover,
+    .rincianmateri a:hover,
+    .eksperimenitem:hover,
+    .submit input:hover {
+        transform: none;
+    }
+
+    .infoeksperimen a:hover {
+        padding: 10px 20px;
+    }
 }

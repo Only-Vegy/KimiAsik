@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KimiAsik</title>
     <link rel="stylesheet" href="utsWeb_Vegy.css">
-    <script src="utsWeb_Vegy.js"></script>
+    <script src="utsWeb_Vegy.js" defer></script>
 </head>
 
 <body>
@@ -16,14 +15,19 @@
             <img src="gambar/logo.png">
             <h1>Kimi<span>Asik</span></h1>
         </div>
-        <div class="navbar">
+        <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="menuNavigasi" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="navbar" id="menuNavigasi">
             <ul>
                 <li><a href="#beranda">Beranda</a></li>
                 <li><a href="#materi">Materi</a></li>
                 <li><a href="#eksperimen">Eksperimen</a></li>
                 <li><a href="#kontak">Kontak</a></li>
             </ul>
-        </div>
+        </nav>
     </div>
 
     <div class="sidebar">
